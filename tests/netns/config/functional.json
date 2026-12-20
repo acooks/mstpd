@@ -1,0 +1,22 @@
+{
+ "bridges": {
+  "br0": {
+    "force-protocol-version": "mstp",
+    "bridge-priority": 4,
+    "bridge-max-age": 24, "bridge-forward-delay": 18, "tx-hold-count": 4, "ageing-time": 600,
+    "mstp": {"max-hops": 30,
+       "mst-config-id": {"configuration-name": "testcfg", "revision-level": 70000},
+       "vid2fid": [{"fid":1,"vids":["1-10"]},{"fid":2,"vids":["20-29"]}],
+       "fid2mstid": [{"mstid":1,"fids":["1"]},{"mstid":2,"fids":["2"]}],
+       "msti": {"1":{"bridge-priority":7},"2":{}}},
+    "ports": {
+      "p0": {"port-priority": 4, "admin-external-cost": 40000, "admin-point-to-point":"yes",
+             "auto-edge-port": false, "network-port": true,
+             "mstp": {"cist-admin-internal-cost": 30000,
+                      "msti": {"1": {"port-priority": 6, "admin-internal-cost": 50000}}}},
+      "p5": {"admin-edge-port": true, "bpdu-guard-port": true, "admin-point-to-point": "yes"}
+    }
+  },
+  "br1": {"force-protocol-version": "stp", "bridge-priority": 2, "ports": {"x0": {"port-priority": 3}}}
+ }
+}
