@@ -44,6 +44,13 @@ Kernel port states in the output: 0 disabled, 1 listening, 2 learning,
 | `mnl_talk()` receives replies into 1 byte | any script: log has "mnl_socket_recvfrom failed: No space left on device" on every state change | errors | 0 errors |
 | `link_cb()` returns 0 (`MNL_CB_STOP`), so the startup dump stops after the first port | `startup.sh` | only p0 is managed; "Couldn't find port with index N" for the rest | all 4 ports |
 
+### Issues
+
+| Issue | Script | Result |
+|---|---|---|
+| #62 clearing BPDU guard | `bpdu-guard.sh` | BPDU guard sets the guarded interface administratively down. `ip link set <port> up` clears the error and the port forwards again; bouncing the peer's link does not |
+| #120 bundled ifquery | `../utils/test_ifquery.sh` on branch `fix-ifquery-source` | With a `source` line, master's emulator reports every interface as unknown unless every sourced file defines it |
+
 ### Pull-request findings
 
 | PR | Script | Result |
