@@ -251,7 +251,7 @@ static int link_cb(const struct nlmsghdr *n, void *data)
         mnl_attr_parse_nested(tb[IFLA_LINKINFO], linkinfo_cb, tb_info);
 
         if (tb_info[IFLA_INFO_KIND]
-            && !strcmp("bridge", mnl_attr_get_str(tb[IFLA_INFO_KIND])))
+            && !strcmp("bridge", mnl_attr_get_str(tb_info[IFLA_INFO_KIND])))
         {
             bridge = true;
         }
