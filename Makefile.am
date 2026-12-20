@@ -33,7 +33,7 @@ check_PROGRAMS = \
 	tests/test_portcost \
 	tests/test_mst_tcn_discarding \
 	$(NULL)
-TESTS = $(check_PROGRAMS)
+TESTS = $(check_PROGRAMS) tests/utils/test_ifquery.sh
 
 TEST_COMMON = tests/common.c tests/common.h hmac_md5.c mstp.c mstp.h
 
@@ -49,7 +49,7 @@ tests_test_mst_tcn_discarding_SOURCES = $(TEST_COMMON) tests/test_mst_tcn_discar
 tests_test_mst_tcn_discarding_CFLAGS = $(CMOCKA_CFLAGS) $(mstpd_CFLAGS)
 tests_test_mst_tcn_discarding_LDADD = $(CMOCKA_LIBS)
 
-EXTRA_DIST = bridge-stp.in utils/ifupdown.sh.in utils/mstp_config_bridge.in \
+EXTRA_DIST = tests/utils/test_ifquery.sh bridge-stp.in utils/ifupdown.sh.in utils/mstp_config_bridge.in \
 	utils/mstpd.service.in utils/bash_completion utils/nm-dispatcher.in \
 	README.md README.VLANs.md mstpd.spec autogen.sh
 
